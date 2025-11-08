@@ -1,0 +1,617 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+:root {
+  --primary-text: #1b2733;
+  --secondary-text: #5f7381;
+  --accent: #0078ff;
+  --accent-dark: #005fcc;
+  --card-bg: #ffffff;
+  --body-bg: #f3f7fb;
+  --border: #e1e8ed;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--body-bg);
+  color: var(--primary-text);
+  min-height: 100vh;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  box-shadow: var(--shadow);
+  z-index: 1000;
+}
+
+.container {
+  max-width: 1180px;
+  margin: auto;
+  padding: 10px 20px;
+}
+
+.main-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.company-logo img {
+  width: 120px;
+}
+
+/* NAV LINKS */
+.nav-link ul {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+}
+
+.nav-item {
+  cursor: pointer;
+  color: var(--secondary-text);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-item:hover {
+  color: var(--accent);
+}
+
+/* SEARCH BAR */
+.search-bar {
+  display: flex;
+  gap: 8px;
+}
+
+.news-input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  width: 220px;
+}
+
+.search-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-button:hover {
+  background: var(--accent-dark);
+}
+
+/* MAIN SECTION */
+main {
+  margin-top: 90px;
+  padding: 20px;
+}
+
+/* NEWS GRID */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 22px;
+}
+
+/* NEWS CARD */
+.card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+}
+
+.card-header img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 16px 18px;
+  flex: 1;
+}
+
+.card-content h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--primary-text);
+}
+
+.news-source {
+  font-size: 0.82rem;
+  color: var(--secondary-text);
+  margin-bottom: 10px;
+}
+
+.news-desc {
+  font-size: 0.9rem;
+  color: var(--secondary-text);
+  line-height: 1.4;
+}
+
+/* COMMENTS SECTION */
+.comments-section {
+  border-top: 1px solid #eef2f5;
+  background: #fafcff;
+  padding: 12px 16px;
+}
+
+.comments-section h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--primary-text);
+}
+
+.comments-list {
+  max-height: 90px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+  color: #333;
+}
+
+.comment-box {
+  display: flex;
+  gap: 6px;
+}
+
+.comment-input {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #dbe3ea;
+  border-radius: 6px;
+}
+
+.comment-button {
+  padding: 6px 12px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.comment-button:hover {
+  background: var(--accent-dark);
+}
+
+/* AUTH MODAL */
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.auth-box {
+  width: 360px;
+  background: white;
+  padding: 30px 24px 26px;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  position: relative;
+}
+
+.auth-box h2 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  color: var(--primary-text);
+}
+
+.auth-box input {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ccd8e0;
+  font-size: 0.95rem;
+}
+
+.auth-box button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.auth-box button:hover {
+  background: var(--accent-dark);
+}
+
+.auth-close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: var(--secondary-text);
+  cursor: pointer;
+}
+
+#auth-switch {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--secondary-text);
+}
+
+.auth-link {
+  color: var(--accent);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 720px) {
+  .news-input {
+    width: 150px;
+  }
+
+  .auth-box {
+    width: 90%;
+  }
+
+  .card-header img {
+    height: 150px;
+  }
+}
+/* ===========================
+   Global Reset & Base Styles
+=========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f4f7fb;
+  color: #183b56;
+  line-height: 1.6;
+}
+
+/* ===========================
+   Header
+=========================== */
+header {
+  background: #2294ed;
+  color: #fff;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 1.5rem;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  padding: 0.4rem 0.6rem;
+  border-radius: 50px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+  color: #333;
+  background: transparent;
+  padding: 0.4rem 0.8rem;
+}
+
+.search-bar input::placeholder {
+  color: #aaa;
+}
+
+.search-bar button {
+  background: #2294ed;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 0.5rem 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.search-bar button:hover {
+  background: #1976c8;
+}
+
+
+/* ===========================
+   News Cards
+=========================== */
+#card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 1rem 1.2rem;
+}
+
+.card-content h3 {
+  font-size: 1.1rem;
+  color: #183b56;
+  margin-bottom: 0.3rem;
+}
+
+.card-content p {
+  color: #577592;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-content .source {
+  font-weight: 500;
+  color: #2294ed;
+  margin-bottom: 0.5rem;
+}
+
+/* ===========================
+   Comments
+=========================== */
+.comments {
+  padding: 0.8rem 1rem 1rem;
+  border-top: 1px solid #eee;
+}
+
+.comments h4 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.comment-input {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.comment-input input {
+  flex: 1;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+.comment-input button {
+  background: #2294ed;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.comment-input button:hover {
+  background: #1976c8;
+}
+
+/* ===========================
+   Authentication Modal
+=========================== */
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.auth-modal.hidden {
+  display: none;
+}
+
+.auth-box {
+  position: relative;
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 340px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+/* Small black close (×) button */
+.close-auth {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 20px;
+  color: #000;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s ease;
+}
+
+.close-auth:hover {
+  color: #555;
+}
+
+/* Auth form fields */
+.auth-box h2 {
+  margin-bottom: 1rem;
+  color: #183b56;
+}
+
+.auth-box input {
+  width: 100%;
+  padding: 0.6rem;
+  margin: 0.4rem 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.auth-box button {
+  width: 100%;
+  margin-top: 1rem;
+  background: #2294ed;
+  border: none;
+  color: white;
+  padding: 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-box button:hover {
+  background: #1976c8;
+}
+
+.auth-box p {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.auth-box .auth-link {
+  color: #2294ed;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* ===========================
+   User Greeting
+=========================== */
+#user-greeting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logout-button {
+  background: #ff5252;
+  border: none;
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-button:hover {
+  background: #e84141;
+}
+
+/* ===========================
+   Responsive Design
+=========================== */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  #card-container {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-box {
+    width: 90%;
+  }
+}
+.comment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f2f2f2;
+  padding: 5px 8px;
+  border-radius: 6px;
+  margin-top: 4px;
+}
+
+.comment-item span {
+  flex: 1;
+  font-size: 14px;
+}
+
+.delete-comment {
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 16px;
+  cursor: pointer;
+  margin-left: 8px;
+  transition: color 0.2s;
+}
+
+.delete-comment:hover {
+  color: #e74c3c;
+}

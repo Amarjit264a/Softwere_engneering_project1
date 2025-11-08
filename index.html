@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="auth-modal hidden" id="auth-modal">
+        <div class="auth-box">
+            <span class="close-auth" id="close-auth">&times;</span>
+            <h2 id="auth-title">Login</h2>
+            <input type="text" id="auth-username" placeholder="Username" />
+            <input type="password" id="auth-password" placeholder="Password" />
+            <button id="auth-action">Login</button>
+            <p id="auth-switch">Don't have an account? <span class="auth-link">Register</span></p>
+        </div>
+    </div>
+
+
+    <!-- ✅ AUTH MODAL (starts hidden) -->
+    <div id="auth-modal" class="auth-modal hidden">
+        <div class="auth-box">
+            <button class="auth-close" onclick="toggleAuth()">✖</button>
+            <h2 id="auth-title">Login</h2>
+            <input type="text" id="auth-username" placeholder="Username" />
+            <input type="password" id="auth-password" placeholder="Password" />
+            <button id="auth-action">Login</button>
+            <p id="auth-switch">Don't have an account? <span class="auth-link">Register</span></p>
+        </div>
+    </div>
+
+    <!-- ✅ NAVBAR -->
+    <nav>
+        <div class="main-nav container flex">
+            <a href="#" onclick="reload()" class="company-logo">
+                <img src="logo.png" alt="company logo">
+            </a>
+
+            <div class="nav-link">
+                <ul class="flex">
+                    <li class="hover-link nav-item" id="ipl" onclick="onNavItemClick('ipl')">IPL</li>
+                    <li class="hover-link nav-item" id="finance" onclick="onNavItemClick('finance')">Finance</li>
+                    <li class="hover-link nav-item" id="politics" onclick="onNavItemClick('politics')">Politics</li>
+                </ul>
+            </div>
+
+            <div class="search-bar flex">
+                <input id="search-text" type="text" class="news-input" placeholder="e.g. Science">
+                <button id="search-button" class="search-button">Search</button>
+            </div>
+
+            <div class="auth-control">
+                <button id="open-auth" class="search-button">Login / Register</button>
+                <span id="user-greeting" class="hidden">
+                    Hello, <strong id="current-user"></strong>
+                    <button class="logout-button">Logout</button>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ✅ MAIN CONTENT -->
+    <main>
+        <div class="card-container container flex" id="card-container"></div>
+    </main>
+
+    <!-- ✅ TEMPLATE (Only 1 Copy Now) -->
+    <template id="template-news-card">
+        <div class="card">
+            <div class="card-header">
+                <img src="" alt="news-image" id="news-img">
+            </div>
+            <div class="card-content">
+                <h3 id="news-title"></h3>
+                <h6 class="news-source" id="news-source"></h6>
+                <p class="news-desc" id="news-desc"></p>
+            </div>
+
+            <!-- ✅ Comment Section -->
+            <div class="comments-section">
+                <h4>Comments</h4>
+                <div class="comments-list"></div>
+                <div class="comment-box">
+                    <input type="text" class="comment-input" placeholder="Write a comment..." />
+                    <button class="comment-button">Post</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
